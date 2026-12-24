@@ -1,0 +1,9 @@
+.flower-git/
+*.zip
+poster.png
+__pycache__/
+*.pem
+*.key
+*.crt
+.env*
+.DS_Store

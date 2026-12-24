@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>화양연화 · 인생네컷</title><link rel="stylesheet" href="style.css">
+<header><div><strong>화양연화<span>♡</span></strong><b>2027 부산노회 청년부 동계수련회</b><button id="help" data-i="help">이용 안내</button></div></header>
+<nav><span>촬영</span><i></i><span>꾸미기</span><i></i><span>공유</span></nav>
+<main><section id="shoot">
+<div id="view"><video muted playsinline autoplay></video><div id="corners"></div><button id="on" data-i="camera">카메라 켜기</button><output></output></div>
+<div class="bar"><button id="flip" data-i="flip" aria-pressed="true">좌우반전</button><button id="timer" data-i="clock">3초</button><button id="start" class="primary" data-i="camera">촬영 시작</button><button id="upload" data-i="photo">사진 불러오기</button></div>
+<input hidden type="file" id="native" accept="image/*" capture="user"><input hidden type="file" multiple accept="image/*" id="files"></section>
+<section hidden id="edit"><h2>네컷 꾸미기</h2><h3>프레임 색상</h3><div id="colors"></div><h3>스티커</h3><div id="stickers"></div><p>스티커를 선택하고 사진 위에서 원하는 곳으로 옮겨보세요.</p><div class="bar"><input type="range" min="36" max="300" id="size" aria-label="크기"><button id="rotate">회전</button><button id="del">삭제</button></div><div class="bar"><button id="again">다시 촬영</button><button class="primary" id="done">꾸미기 완료</button></div></section>
+<section hidden id="share"><h2>우리의 네컷이 완성됐어요!</h2><div id="qr"></div><p id="info"></p><div class="bar"><button id="save">사진 저장</button><button id="print">인쇄</button><button class="primary" id="make">QR 만들기</button></div><div class="bar"><button id="back">꾸미기로</button><button id="reset">처음으로</button></div></section>
+<canvas width="600" height="1800" id="strip"></canvas></main>
+<footer>그리스도 예수 안에서 함께 지어져 가느니라 <small>에베소서 2:22</small></footer>
+<dialog><button id="close">닫기</button><h2>이용 안내</h2><p>① 카메라를 켜고 촬영 시작을 누르면 설정한 간격으로 네 장을 찍어요. 기본 카메라 모드에서는 한 장씩 촬영해 주세요. 사진을 불러와도 돼요.</p><p>② 프레임과 스티커로 꾸며요. 사진 위 스티커를 눌러 크기를 바꾸거나 회전할 수 있어요.</p><p>③ 저장하거나 2×6인치로 인쇄하세요. QR 생성 시 링크를 아는 사람은 같은 네트워크에서 15분 동안 사진을 볼 수 있어요.</p><details hidden><summary>수련회 포스터 보기</summary><img alt="수련회 포스터" onload="this.parentElement.hidden=false" src="poster.png"></details></dialog>
+<script src="app.js"></script></html>
