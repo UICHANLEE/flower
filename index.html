@@ -1,15 +1,19 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><title>화양연화 · 인생네컷</title><link rel="stylesheet" href="style.css">
 <header><div><strong>화양연화<span>♡</span></strong><b>2027 부산노회 청년부 동계수련회</b><button id="help" data-i="help">이용 안내</button></div></header>
-<nav><span>촬영</span><i></i><span>꾸미기</span><i></i><span>공유</span></nav>
+<nav><span>촬영</span><i></i><span>선택</span><i></i><span>꾸미기</span><i></i><span>공유</span></nav>
 <main><section id="shoot">
+<div class="session"><b id="counter">0 / 8</b><label><input id="record" type="checkbox" checked> 촬영 영상 포함</label></div>
 <div id="view"><video muted playsinline autoplay></video><div id="corners"></div><button id="on" data-i="camera">카메라 켜기</button><output></output></div>
 <div class="bar dock"><button id="flip" data-i="flip" aria-pressed="true">좌우반전</button><button id="timer" data-i="clock">3초</button><button id="start" class="primary" data-i="camera">촬영 시작</button><button id="upload" data-i="photo">앨범</button></div>
-<div id="shots" aria-label="촬영한 사진"></div><input hidden type="file" id="native" accept="image/*" capture="user"><input hidden type="file" multiple accept="image/*" id="files"></section>
-<section hidden id="edit"><h2>네컷 꾸미기</h2><div class="tabs"><button id="themes" aria-pressed="true">프레임</button><button id="deco" aria-pressed="false">스티커</button></div>
+<p id="notice"></p><div id="shots" aria-label="촬영한 사진"></div><input hidden type="file" id="native" accept="image/*" capture="user"><input hidden type="file" multiple accept="image/*" id="files"></section>
+<section hidden id="pick"><h2>마음에 드는 사진을 골라주세요</h2>
+<div class="tabs" id="counts"></div><p>누른 순서대로 배치돼요. 다시 누르면 선택이 풀려요.</p><div id="grid"></div>
+<div class="bar dock"><button id="retake">다시 촬영</button><button id="next" class="primary">꾸미기</button></div></section>
+<section hidden id="edit"><h2>사진 꾸미기</h2><div class="tabs"><button id="themes" aria-pressed="true">프레임</button><button id="deco" aria-pressed="false">스티커</button></div>
 <div id="palette"><div id="patterns"></div><h3>단색</h3><div id="colors"></div></div>
-<div id="tools" hidden><div id="stickers"></div><p>스티커를 눌러 사진 위로 옮겨보세요.</p><div class="bar"><input type="range" min="36" max="300" id="size" aria-label="크기"><button id="rotate">회전</button><button id="del">삭제</button></div></div><div class="bar dock"><button id="again">다시 촬영</button><button class="primary" id="done">꾸미기 완료</button></div></section>
-<section hidden id="share"><h2>우리의 네컷이 완성됐어요!</h2><div id="qr"></div><p id="info"></p><div class="bar dock"><button id="save">사진 저장</button><button id="print">인쇄</button><button class="primary" id="make">QR 만들기</button></div><div class="bar"><button id="back">꾸미기로</button><button id="reset">처음으로</button></div></section>
+<div id="tools" hidden><div id="groups"></div><div id="stickers"></div><p>스티커를 눌러 사진 위로 옮겨보세요.</p><div class="bar"><input type="range" min="36" max="300" id="size" aria-label="크기"><button id="rotate">회전</button><button id="del">삭제</button></div></div><div class="bar dock"><button id="again">사진 선택</button><button class="primary" id="done">완료 · QR 발급</button></div></section>
+<section hidden id="share"><h2>우리의 화양연화</h2><a hidden id="movieSave" download>영상 저장</a><div id="qr"></div><p id="info"></p><div class="bar dock"><button id="save">사진 저장</button><button id="print">인쇄</button><button class="primary" id="make">QR 재발급</button></div><div class="bar"><button id="back">꾸미기로</button><button id="reset">처음으로</button></div></section>
 <canvas width="600" height="1800" id="strip"></canvas></main>
 <footer>그리스도 예수 안에서 함께 지어져 가느니라 <small>에베소서 2:22</small></footer>
-<dialog><button id="close">닫기</button><h2>이용 안내</h2><p>① 카메라를 켜고 촬영 시작을 누르면 설정한 간격으로 네 장을 찍어요. 기본 카메라 모드에서는 한 장씩 촬영해 주세요. 사진을 불러와도 돼요.</p><p>② 프레임과 스티커로 꾸며요. 사진 위 스티커를 눌러 크기를 바꾸거나 회전할 수 있어요.</p><p>③ 저장하거나 2×6인치로 인쇄하세요. QR 생성 시 링크를 아는 사람은 같은 네트워크에서 15분 동안 사진을 볼 수 있어요.</p><details hidden><summary>수련회 포스터 보기</summary><img alt="수련회 포스터" onload="this.parentElement.hidden=false" src="poster.png"></details></dialog>
-<script src="app.js"></script></html>
+<dialog><button id="close">닫기</button><h2>이용 안내</h2><p>① 카메라를 켜고 촬영 시작을 누르면 설정한 간격으로 여덟 장을 찍어요. 영상은 연속 촬영 중에만 소리 없이 녹화해요. 기본 카메라 모드에서는 한 장씩 촬영해 주세요. 사진을 불러와도 돼요.</p><p>② 3·4·6장 중 원하는 수를 정하고 순서대로 골라주세요. 프레임과 스티커로 꾸며요. 사진 위 스티커를 눌러 크기를 바꾸거나 회전할 수 있어요.</p><p>③ 저장하거나 2×6인치(6컷은 4×6인치)로 인쇄하세요. QR 생성 시 링크를 아는 사람은 같은 네트워크에서 15분 동안 사진이나 영상을 볼 수 있어요.</p><details hidden><summary>수련회 포스터 보기</summary><img alt="수련회 포스터" onload="this.parentElement.hidden=false" src="poster.png"></details></dialog>
+<style id="paper"></style><script src="app.js"></script></html>

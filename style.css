@@ -94,3 +94,69 @@ header div{height:72px}nav{margin:2.6vh auto}main{width:min(92vw,116vh);min-widt
  .shooting main{flex-direction:row}
  #shoot{width:74%}
 }
+
+/* Eight-shot camera and ordered selection */
+.shooting #strip,.picking #strip{display:none}
+.session{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px}
+.session b{margin:0;border:none;padding:0}
+.live:before{content:'● REC  ';color:#bf382c}
+#notice{font-size:13px;text-align:center;margin:10px 0;word-break:keep-all}
+#record{accent-color:#174838}
+#shots{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#shots div{display:grid;place-items:center;aspect-ratio:532/370;background:#ebece1;overflow:hidden;border-radius:8px;font:24px brush;color:#688172}
+#shots canvas,#grid canvas{width:100%;height:auto;border-radius:0;box-shadow:none;touch-action:pan-y}
+#pick{width:100%;text-align:center}
+#pick h2{margin:0}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#grid button{padding:0;position:relative;overflow:hidden;border-radius:14px;border:none}
+#grid [aria-pressed=true]{outline:4px solid #207153}
+#grid [aria-pressed=true]:after{content:attr(data-order);position:absolute;right:8px;top:8px;background:#174838;color:white;border-radius:50%;width:32px;line-height:32px;border:2px solid white}
+#groups{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:10px auto}
+#groups button{font-size:14px;padding:10px 14px}
+#groups [aria-pressed=true]{background:#f8d5c2;border-color:transparent}
+#stickers img{width:min(100%,52px);pointer-events:none}
+#stickers button{min-width:0;white-space:normal;line-height:1.15}
+#qr{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+#qr div{flex:1;min-width:min(100%,155px);max-width:250px;font-weight:bold;word-break:keep-all}
+#qr svg{display:block;width:100%;margin:auto}
+#movieSave{color:#174838;text-underline-offset:4px}
+@media screen{
+ .wide #strip,body.editing.wide #strip{width:38%}
+ .wide #edit,.wide #share{width:58%}
+ .shooting main{width:min(94%,1020px)}
+ #view{max-height:52dvh;margin:auto}
+ #shoot{width:min(100%,80dvh)}
+}
+@media screen and (max-width:700px){
+ nav{gap:6px}nav span{font-size:13px;gap:4px}nav span:before{width:23px;line-height:23px}nav i{width:12px}
+ #shots,#grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ #shots{grid-template-columns:repeat(4,1fr)}
+ #pick h2{font-size:19px}
+ #pick p{font-size:13px}
+ #groups{gap:3px}
+ #groups button{padding:3px 6px;min-height:34px;font-size:12px}
+ #stickers{max-height:clamp(110px,calc(100dvh - 490px),330px)}
+ .wide #strip,body.editing.wide #strip{width:43%}
+ .wide #edit,.wide #share{width:54%}
+ #share #qr div{font-size:13px}
+}
+@media print{
+ body.wide main,body.wide #strip{width:4in;height:6in}
+}
+@media screen and (max-width:700px) and (orientation:portrait){
+ body.editing.wide main{flex-direction:column;align-items:center;gap:12px}
+ body.editing.wide #strip{position:static;width:min(68vw,28dvh)}
+ body.editing.wide #edit{width:100%}
+ .wide #patterns{flex-direction:row}
+ .wide #patterns button{flex:1;height:68px;font-size:14px;padding:5px}
+ .wide #palette #colors,.wide #stickers{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .wide #groups{margin:4px auto}
+ .wide #stickers{max-height:122px}
+ .wide #tools #size{width:45%}
+ .wide #tools .bar{margin-top:4px}
+ .wide .tabs{margin-bottom:4px}
+ .sharing #share .bar:not(.dock){flex-direction:row;margin:6px 0}
+ .sharing #share .bar:not(.dock) button{width:auto;min-height:40px;padding:6px;font-size:12px}
+ #qr{margin-top:8px;gap:8px}
+ #qr svg{max-width:170px}
+}
