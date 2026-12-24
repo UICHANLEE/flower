@@ -28,7 +28,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Cache-Control','no-store')
             self.end_headers()
             return
-        if self.operator() and name in ('index.html','scene.png','poster.png','brush.ttf','app.js','style.css'):
+        if self.operator() and name in ('index.html','scene.png','frames.png','poster.png','brush.ttf','app.js','style.css'):
             if not pathlib.Path(__file__).with_name(name).is_file():
                 return self.reply(b'',status=404)
             return self.reply(pathlib.Path(__file__).with_name(name).read_bytes(),mimetypes.guess_type(name)[0])

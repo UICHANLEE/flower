@@ -15,22 +15,82 @@ header div{height:72px}nav{margin:2.6vh auto}main{width:min(92vw,116vh);min-widt
  canvas,button{-webkit-user-select:none;-webkit-touch-callout:none}
  #size{height:44px}
 }
-@media screen and (min-width:701px) and (max-width:1400px) and (pointer:coarse){
- main{min-width:0;width:min(94vw,116dvh)}
- body.editing main{width:min(94vw,125dvh)}
- body.editing canvas{width:min(29%,26dvh)}
- body.editing section{width:67%;padding:16px}
+#shots{display:none}
+.tabs,#patterns{display:flex;gap:10px;justify-content:center}
+.tabs{border-radius:32px;background:#f2f2e9;padding:5px;margin:12px auto 20px;max-width:420px}
+.tabs button{flex:1;background:transparent;border:none;padding:12px}
+.tabs [aria-pressed=true]{background:#194739;color:white}
+#patterns button{flex:1;max-width:160px;height:170px;border:none;border-radius:16px;color:white;background-image:linear-gradient(transparent 38%,#061910cd),url(frames.png);background-size:100% 100%,300% auto;align-items:end;padding:16px 0;font-size:17px}
+#palette [aria-pressed=true]{outline:3px solid #226b50;outline-offset:3px}
+#palette h3{margin:24px 0 16px;font-size:15px}
+#colors{flex-wrap:wrap}
+#edit{align-content:center}
+@media screen and (max-width:950px),screen and (pointer:coarse){
+ body{--bottom:calc(84px + env(safe-area-inset-bottom));padding-bottom:var(--bottom)}
+ header div{height:64px}strong{font-size:40px}nav{margin:18px auto}
+ main,body.editing main{width:94%;min-width:0;align-items:center;justify-content:center}
+ main>section{width:69%}
+ main>#strip,body.editing #strip{width:min(26%,calc((100dvh - 238px)/3));min-width:100px}
+ .bar.dock{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#fffef9;border-top:1px solid #dbdfd5;box-shadow:0 -6px 24px #17372808;padding:12px max(10px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));gap:10px;flex-wrap:nowrap;margin:0}
+ .dock button,.dock #start{min-height:52px;flex:1;max-width:170px;padding:8px 4px;font-size:15px;order:0}
+ .dock .primary,.dock #start{flex:1.45;max-width:240px}
+ #edit,#share{padding:18px}
+ #edit h2{margin:0;font-size:22px}
  #stickers{grid-template-columns:repeat(6,1fr)}
- #stickers button{font-size:25px;padding:4px}
- #edit h2,#edit h3,#edit p{margin:12px 0}
- #edit .bar{margin-top:10px}
- #edit .primary{padding:12px 22px}
- #colors{gap:8px}
+ #stickers button{font-size:26px;padding:5px 0;min-height:44px}
+ #edit .bar:not(.dock){margin-top:10px}
+ #edit p{margin:8px auto}
+ #patterns button{height:clamp(100px,20dvh,230px)}
+ #view{max-height:calc(100dvh - 244px);margin:auto}
+ footer{margin:20px auto}
 }
-@media screen and (min-width:701px) and (orientation:portrait) and (pointer:coarse){
- body:not(.editing) main{flex-direction:column;gap:20px;align-items:center}
- section{width:100%}
- body:not(.editing) canvas{width:min(21vw,13dvh)}
- nav{margin:24px auto}
- footer{margin:18px auto}
+@media screen and (orientation:portrait) and (max-width:1100px){
+ .shooting main{flex-direction:column}
+ #shoot{width:100%}
+ .shooting #strip{display:none}
+ #shots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+ #shots div{display:grid;place-items:center;border:1px solid #d7dfcf;border-radius:12px;overflow:hidden;background:#f0efe4;color:#728578;aspect-ratio:532/370;font:30px brush}
+ #shots canvas{width:100%;border-radius:0}
+}
+@media screen and (max-width:700px){
+ header div{height:56px}nav{margin:14px auto;font-size:14px}nav span{gap:6px}
+ .dock button,.dock #start{font-size:13px;gap:4px}
+ .bar.dock{gap:6px}
+ #shoot .dock button:not(.primary){flex-direction:column;border:0;border-radius:14px;font-size:12px;background:transparent}
+ #shoot .dock #flip[aria-pressed=true]{background:#e5eee5}
+ #shoot .dock #start{flex:1.7}
+ #shoot{width:100%}
+ #view{aspect-ratio:1.12;border-radius:18px}
+ #on{font-size:16px;padding:14px 18px}
+ body.editing main,.sharing main{flex-direction:row;gap:3%;align-items:flex-start}
+ body.editing #strip,.sharing #strip{order:-1;width:min(43%,calc((100dvh - 220px)/3));min-width:88px;position:sticky;top:10px}
+ body.editing #edit,#share{width:54%;padding:7px;border-radius:16px}
+ #edit h2,#edit h3,#tools p{display:none}
+ .tabs{gap:0;padding:3px;margin:0 0 10px}
+ .tabs button{font-size:13px;padding:4px 0}
+ #patterns{flex-direction:column;align-items:stretch;gap:10px;padding:4px}
+ #patterns button{flex:none;height:clamp(54px,10dvh,95px);max-width:none;padding:10px;font-size:15px;background-size:100% 100%,300% auto}
+ #palette #colors{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:6px;margin-top:8px}
+ #colors button{min-height:36px;padding:0;border-radius:12px}
+ #stickers{grid-template-columns:repeat(3,minmax(0,1fr));max-height:calc(100dvh - 400px);min-height:110px;overflow:auto;gap:4px}
+ #stickers button{font-size:20px;white-space:normal;line-height:1}
+ #tools .bar button{padding:5px;flex:1}
+ #share h2{font-size:18px;word-break:keep-all}
+ #share p{font-size:13px}
+ #share .bar:not(.dock) button{width:100%}
+ footer{font-size:16px}
+}
+@media screen and (max-height:540px) and (orientation:landscape){
+ header div{height:46px}nav,footer,#edit h2,#edit p{display:none}
+ main{margin-top:8px}#view{max-height:calc(100dvh - 150px)}
+ main>#strip,body.editing #strip{min-width:0;width:calc((100dvh - 150px)/3)}
+ #edit,#share{max-height:calc(100dvh - 152px);overflow:auto;padding:6px}
+ .tabs{margin:0 auto 8px}#patterns button{height:65px}
+ #qr svg{width:125px}
+}
+#view:has(#on[hidden]){aspect-ratio:532/370}
+#patterns button{text-shadow:0 1px 4px #14251a}
+@media screen and (max-width:700px) and (orientation:landscape){
+ .shooting main{flex-direction:row}
+ #shoot{width:74%}
 }
